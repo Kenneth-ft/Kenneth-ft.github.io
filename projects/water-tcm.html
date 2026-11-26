@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../css/style.css">
-        <title>Water-TCM Telemetry System | Kenneth Tubungbanua</title>
+        <title>Water-TCM Telemetry System | Kenneth Tubungbanua, EIT</title>
     </head>
     <body>
         <!-- Persistent Sticky Header Navigation -->
         <header class="site-header">
             <div class="nav-container">
                 <a href="../index.html#home" class="nav-brand">
-                    <span>Kenneth Tubungbanua</span>
+                    <span>Kenneth Tubungbanua, EIT</span>
                     <span class="nav-badge">BASc Mechatronics @ SFU</span>
                 </a>
                 <nav>
@@ -21,7 +21,6 @@
                         <li><a href="../projects.html" class="nav-link active">Projects</a></li>
                         <li><a href="../experience.html" class="nav-link">Experience</a></li>
                         <li><a href="../education.html" class="nav-link">Education</a></li>
-                        <li><a href="../music.html" class="nav-link">Music</a></li>
                         <li><a href="../contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </nav>
@@ -42,7 +41,7 @@
                 </div>
                 <h1 class="page-title">Water-TCM Telemetry System</h1>
                 <p class="page-subtitle">
-                    write something here
+                    Weather-resistant IP-rated telemetry controller integrating a Fusion 360 enclosure, a KiCAD expansion PCB for an NXP i.MX8MM SOM, and Embedded Linux Device Tree configuration.
                 </p>
 
                 <div class="project-meta-bar">
@@ -52,7 +51,7 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Role</span>
-                        <span class="meta-value">write something here</span>
+                        <span class="meta-value">Hardware &amp; Embedded Systems Co-op Engineer</span>
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Timeline</span>
@@ -64,7 +63,7 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Tools</span>
-                        <span class="meta-value">write something here</span>
+                        <span class="meta-value">KiCAD, Fusion 360, Embedded Linux (.dts/.dtb), NXP i.MX8MM, Oscilloscope, Logic Analyzer, C</span>
                     </div>
                 </div>
             </header>
@@ -79,68 +78,68 @@
 
                     <h2>Project Overview</h2>
                     <p>
-                        write something here
+                        Developed mechanical, electrical, and embedded Linux subsystems for Promag Enviro Systems' Water-TCM industrial water telemetry controller. The project spans a weather-resistant Fusion 360 enclosure, a custom KiCAD carrier/expansion PCB for an NXP i.MX8MM System-on-Module, and Device Tree bus configuration verified through bench bring-up.
                     </p>
 
                     <h2>Mechanical Engineering: Enclosure &amp; DFM</h2>
                     <p>
-                        write something here
+                        Designed a weather-resistant, IP-rated mechanical enclosure in Fusion 360 built for damp utility environments and rapid field serviceability.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Sealing &amp; Internal Clearances:</strong> Engineered gasket compression tolerances alongside internal PCB mounting boss clearances inside the Fusion 360 housing.</li>
+                        <li><strong>Environmental Cable Routing:</strong> Designed strain-relieved cable gland routing to protect external sensor leads in damp utility installations.</li>
+                        <li><strong>Field Serviceability:</strong> Positioned terminal blocks for rapid field serviceability without disassembling the main compute stack.</li>
                     </ul>
 
                     <h2>Electrical Engineering: i.MX8MM Processor Expansion PCB</h2>
                     <p>
-                        write something here
+                        Captured multi-page schematics and routed a custom KiCAD expansion/carrier PCB to interface external field sensors with the NXP i.MX8MM System-on-Module.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Power &amp; Logic Conditioning:</strong> Integrated onboard power conditioning and logic level shifting between the i.MX8MM SOM and external field hardware.</li>
+                        <li><strong>Bus ESD Protection:</strong> Implemented ESD protection circuits on external sensor and communication lines across SPI, UART, and I2C interfaces.</li>
+                        <li><strong>Carrier Interconnect Layout:</strong> Routed SOM-to-field peripheral interfaces onto a single carrier PCB matching the enclosure's terminal access layout.</li>
                     </ul>
 
                     <h2>Embedded Software: Linux Kernel Device Tree &amp; Drivers</h2>
                     <p>
-                        write something here
+                        Authored Embedded Linux Device Tree configurations in C/DTS to expose the carrier board's physical peripheral buses to the operating system.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Device Tree Pinmuxing:</strong> Authored Device Tree Source (<code>.dts</code>) nodes mapping physical i.MX8MM pinmux registers to peripheral I2C, SPI, and UART buses.</li>
+                        <li><strong>Target Blob Compilation:</strong> Cross-compiled updated <code>.dts</code> files into Device Tree Blobs (<code>.dtb</code>) for deployment on the target i.MX8MM hardware.</li>
+                        <li><strong>Peripheral Bus Binding:</strong> Mapped kernel I2C, SPI, and UART bus nodes directly to the pin assignments routed on the KiCAD carrier PCB.</li>
                     </ul>
 
                     <h2>Hardware Bring-Up &amp; Verification</h2>
                     <p>
-                        write something here
+                        Executed first-article electrical bring-up and bus signal-integrity verification on the bench prior to enclosure integration.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Power-Rail Bring-Up &amp; Short Checks:</strong> Ran first-article short checks and verified power-rail regulation across the KiCAD carrier PCB.</li>
+                        <li><strong>Oscilloscope Verification:</strong> Probed power rails and bus waveforms with an oscilloscope to confirm clean electrical behavior under bring-up.</li>
+                        <li><strong>Logic Analyzer Bus Decode:</strong> Verified SPI, UART, and I2C bus signal integrity and Device Tree pinmuxing with a logic analyzer.</li>
                     </ul>
                 </article>
 
                 <div class="project-gallery-grid">
                     <div class="gallery-placeholder">
                         <span>&#x1F527; Fusion 360 CAD Model</span>
-                        <span style="font-size: 0.75rem;">write something here</span>
+                        <span style="font-size: 0.75rem;">IP-rated housing with gasket compression, PCB bosses, cable glands, &amp; accessible terminal blocks</span>
                     </div>
                     <div class="gallery-placeholder">
                         <span>&#x1F4DF; KiCAD PCB Layout</span>
-                        <span style="font-size: 0.75rem;">write something here</span>
+                        <span style="font-size: 0.75rem;">Multi-page i.MX8MM carrier PCB with power conditioning, level shifting, &amp; SPI/UART/I2C ESD protection</span>
                     </div>
                     <div class="gallery-placeholder">
                         <span>&#x1F4DC; Linux Device Tree Source</span>
-                        <span style="font-size: 0.75rem;">write something here</span>
+                        <span style="font-size: 0.75rem;">.dts pinmux mapping for i.MX8MM I2C/SPI/UART buses &amp; cross-compiled .dtb deployment</span>
                     </div>
                 </div>
 
                 <div class="project-nav-footer">
                     <a href="stm32-line-follower.html" class="btn btn-secondary">&larr; Previous: STM32 Line Follower</a>
-                    <a href="bionic-hand.html" class="btn btn-primary">Next Project: 7DOF Bionic Hand &rarr;</a>
+                    <a href="hydraulic-arm.html" class="btn btn-primary">Next Project: Hydraulic Arm &rarr;</a>
                 </div>
             </main>
 
@@ -152,11 +151,11 @@
                     <a href="../projects.html" class="footer-link">Projects</a>
                     <a href="../experience.html" class="footer-link">Experience</a>
                     <a href="../education.html" class="footer-link">Education</a>
-                    <a href="../music.html" class="footer-link">Music</a>
                     <a href="../contact.html" class="footer-link">Contact</a>
                     <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                    <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
                 </div>
-                <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering</p>
+                <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
             </footer>
         </div>
 

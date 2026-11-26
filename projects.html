@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="css/style.css">
-        <title>Engineering Projects | Kenneth Tubungbanua</title>
+        <title>Engineering Projects | Kenneth Tubungbanua, EIT</title>
     </head>
     <body>
         <!-- Faint SFU AQ Raccoon Watermark Background -->
@@ -14,7 +14,7 @@
         <header class="site-header">
             <div class="nav-container">
                 <a href="index.html#home" class="nav-brand">
-                    <span>Kenneth Tubungbanua</span>
+                    <span>Kenneth Tubungbanua, EIT</span>
                     <span class="nav-badge">BASc Mechatronics @ SFU</span>
                 </a>
                 <nav>
@@ -24,7 +24,6 @@
                         <li><a href="projects.html" class="nav-link active">Projects</a></li>
                         <li><a href="experience.html" class="nav-link">Experience</a></li>
                         <li><a href="education.html" class="nav-link">Education</a></li>
-                        <li><a href="music.html" class="nav-link">Music</a></li>
                         <li><a href="contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </nav>
@@ -71,26 +70,31 @@
                 <div id="gallery-view" class="view-container active">
                     <div class="project-grid">
 
-                        <!-- Project 1: EWB SFU 7DOF Bionic Hand (PCBs + HAL Consolidated) -->
-                        <article class="project-card" data-featured="true" data-category="electrical software" data-tags="kicad pcb hal emg cpp bionics embedded">
+                        <!-- Project 1: EWB SFU 14-DOF, 6-DOA Bionic Hand (PCBs + HAL Consolidated) -->
+                        <article class="project-card" data-featured="true" data-category="electrical software mechanical" data-tags="altium pcb hal emg cpp bionics embedded esp32">
                             <div>
+                                <div class="card-image-wrap">
+                                    <img src="images/bionic-hand/PXL_20261114_010709693.jpg" alt="14-DOF Bionic Hand and Forearm Servo Bench Prototype" class="card-image">
+                                </div>
                                 <div class="card-header">
                                     <div class="card-badges">
+                                        <span class="category-badge badge-mechanical">Mechanical</span>
                                         <span class="category-badge badge-electrical">Electrical</span>
                                         <span class="category-badge badge-software">Software</span>
                                     </div>
                                     <span class="badge-featured">&#x2605; Flagship Capstone</span>
                                 </div>
-                                <h3 class="card-title">7DOF Bionic Hand: Custom PCBs &amp; Embedded HAL</h3>
+                                <h3 class="card-title">14-DOF, 6-DOA Bionic Hand: Custom PCBs &amp; Embedded HAL</h3>
                                 <p class="card-description">
-                                    write something here
+                                    Low-cost, field-repairable 14-DOF, 6-DOA underactuated prosthetic hand driven by remote forearm MG995/MG996R servos over a Bowden-cable tendon transmission. Built custom phalanx encoder PCBs (14x AS5600 over dual TCA9548A I2C multiplexers), an ESD-protected mux board, a star-grounded 6.0 V / 3.3 V power distribution board, and a modular C/C++ HAL with simulation mode, 4096-tick wraparound handling, and hardware PWM stall mute.
                                 </p>
                                 <div class="card-tech">
-                                    <span class="tag">KiCAD Multi-Board</span>
+                                    <span class="tag">Altium Multi-Board</span>
+                                    <span class="tag">Arduino Nano ESP32</span>
                                     <span class="tag">C/C++ HAL</span>
-                                    <span class="tag">EMG Filtering</span>
+                                    <span class="tag">EMG Sensors</span>
                                     <span class="tag">SMD Soldering</span>
-                                    <span class="tag">I2C / SPI Buses</span>
+                                    <span class="tag">I2C Buses</span>
                                 </div>
                             </div>
                             <div class="card-footer">
@@ -116,7 +120,7 @@
                                 </div>
                                 <h3 class="card-title">Water-TCM Telemetry System</h3>
                                 <p class="card-description">
-                                    write something here
+                                    Full-lifecycle product development for an environmental telemetry controller at Promag Enviro Systems. Engineered a waterproof IP-rated industrial enclosure in Fusion 360 with vendor DFM, designed an expansion PCB in KiCAD for NXP i.MX8MM high-speed SPI/UART buses, and authored Linux kernel device tree overlays for continuous deployment.
                                 </p>
                                 <div class="card-tech">
                                     <span class="tag">Fusion 360 DFM</span>
@@ -134,8 +138,11 @@
                         </article>
 
                         <!-- Project 3: STM32 Line Follower -->
-                        <article class="project-card" data-featured="true" data-category="software" data-tags="bare-metal stm32 pid adc dma timers">
+                        <article class="project-card" data-featured="true" data-category="software" data-tags="stm32 pid exti pwm timers l298n">
                             <div>
+                                <div class="card-image-wrap">
+                                    <img src="images/line-follower/robot.png" alt="STM32F4 Line Follower Robot Tracking Black Tape" class="card-image">
+                                </div>
                                 <div class="card-header">
                                     <div class="card-badges">
                                         <span class="category-badge badge-software">Software</span>
@@ -144,14 +151,14 @@
                                 </div>
                                 <h3 class="card-title">STM32 Autonomous Line Follower Robot</h3>
                                 <p class="card-description">
-                                    write something here
+                                    Interrupt-driven autonomous line follower built on an STM32F4 microcontroller using STM32CubeMX/HAL. Five GPIOA IR sensors trigger EXTI lines (1, 2, 3, 4, 9_5) to compute weighted spatial error [-4, -2, 0, 2, 4] into a PD loop (Kp = 10, Kd = 5) modulating TIM1 PWM (60% baseline) across an L298N H-Bridge, with derivative-based spin recovery and onboard LED state telemetry.
                                 </p>
                                 <div class="card-tech">
-                                    <span class="tag">Bare-Metal C</span>
-                                    <span class="tag">STM32 ARM Cortex</span>
-                                    <span class="tag">Real-Time PID</span>
-                                    <span class="tag">DMA &amp; Multi-ADC</span>
-                                    <span class="tag">PWM Timers</span>
+                                    <span class="tag">STM32F4 HAL</span>
+                                    <span class="tag">EXTI Interrupts</span>
+                                    <span class="tag">PD Control</span>
+                                    <span class="tag">TIM1 PWM</span>
+                                    <span class="tag">L298N H-Bridge</span>
                                 </div>
                             </div>
                             <div class="card-footer">
@@ -162,7 +169,7 @@
                         </article>
 
                         <!-- Project 4: 6DOF Robot Arm -->
-                        <article class="project-card" data-featured="true" data-category="mechanical" data-tags="robotics kinematics stepper solidworks encoders">
+                        <article class="project-card" data-featured="true" data-category="mechanical" data-tags="robotics kinematics stepper fusion360 belt-drive cpp encoders">
                             <div>
                                 <div class="card-header">
                                     <div class="card-badges">
@@ -175,11 +182,13 @@
                                     write something here
                                 </p>
                                 <div class="card-tech">
-                                    <span class="tag">SolidWorks CAD</span>
+                                    <span class="tag">Fusion 360 CAD</span>
                                     <span class="tag">Inverse Kinematics (DH)</span>
-                                    <span class="tag">Stepper Actuation</span>
-                                    <span class="tag">Hall Encoders</span>
+                                    <span class="tag">NEMA Steppers</span>
+                                    <span class="tag">Belt-Drive Transmission</span>
+                                    <span class="tag">Hall-Effect Encoders</span>
                                     <span class="tag">Closed-Loop Control</span>
+                                    <span class="tag">C++</span>
                                 </div>
                             </div>
                             <div class="card-footer">
@@ -210,23 +219,23 @@
                             <tbody>
                                 <tr data-category="electrical software" data-featured="true">
                                     <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">2026</td>
-                                    <td class="table-proj-title">7DOF Bionic Hand: Custom PCBs &amp; Embedded HAL</td>
+                                    <td class="table-proj-title">14-DOF, 6-DOA Bionic Hand: Custom PCBs &amp; Embedded HAL</td>
                                     <td><span class="category-badge badge-electrical">Electrical</span> <span class="category-badge badge-software">Software</span></td>
-                                    <td>KiCAD Multi-Board, C/C++ HAL, EMG Filtering, SMD Soldering, Tendon Actuation</td>
+                                    <td>Altium Designer, Arduino Nano ESP32, C/C++ HAL, SMD Soldering, I2C Buses</td>
                                     <td><a href="projects/bionic-hand.html" class="project-link">View Case Study &rarr;</a></td>
                                 </tr>
                                 <tr data-category="mechanical" data-featured="true">
                                     <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">2025&ndash;Pres</td>
                                     <td class="table-proj-title">6DOF Articulated Robot Arm</td>
                                     <td><span class="category-badge badge-mechanical">Mechanical</span></td>
-                                    <td>SolidWorks CAD, Inverse Kinematics (DH), Stepper Motors, Hall Encoders</td>
+                                    <td>Fusion 360 CAD, NEMA Steppers, Belt-Drive Transmission, Hall-Effect Encoders, C++</td>
                                     <td><a href="projects/6dof-robot-arm.html" class="project-link">View Case Study &rarr;</a></td>
                                 </tr>
                                 <tr data-category="software" data-featured="true">
-                                    <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">2024</td>
+                                    <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent);">2025</td>
                                     <td class="table-proj-title">STM32 Autonomous Line Follower Robot</td>
                                     <td><span class="category-badge badge-software">Software</span></td>
-                                    <td>STM32 ARM Cortex, Register-Level C, Real-Time PID, DMA Multi-ADC</td>
+                                    <td>STM32F4 HAL, EXTI Interrupts, PD Control, TIM1 PWM, L298N H-Bridge</td>
                                     <td><a href="projects/stm32-line-follower.html" class="project-link">View Case Study &rarr;</a></td>
                                 </tr>
                                 <tr data-category="mechanical electrical software" data-featured="true">
@@ -259,10 +268,10 @@
                                         <span class="badge-featured">&#x2605; Flagship Capstone</span>
                                     </div>
                                     <h3 style="font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0.4rem;">
-                                        7DOF Bionic Hand: Custom Power/Sensor PCBs &amp; C/C++ HAL
+                                        14-DOF, 6-DOA Bionic Hand: Custom Power/Sensor PCBs &amp; C/C++ HAL
                                     </h3>
                                     <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.8rem;">
-                                        write something here
+                                        Low-cost, field-repairable 14-DOF, 6-DOA underactuated prosthetic hand driven by remote forearm MG995/MG996R servos over a Bowden-cable tendon transmission. Built custom phalanx encoder PCBs (14x AS5600 over dual TCA9548A I2C multiplexers), an ESD-protected mux board, a star-grounded 6.0 V / 3.3 V power distribution board, and a modular C/C++ HAL with simulation mode, 4096-tick wraparound handling, and hardware PWM stall mute.
                                     </p>
                                     <a href="projects/bionic-hand.html" class="project-link">Read Case Study &rarr;</a>
                                 </div>
@@ -290,10 +299,10 @@
                             </div>
                         </div>
 
-                        <!-- 2024 Milestone -->
+                        <!-- Summer 2025 Milestone -->
                         <div class="roadmap-entry" data-category="software">
                             <div class="roadmap-marker"></div>
-                            <div class="roadmap-year">2024 &bull; Embedded Control &amp; Microcontrollers</div>
+                            <div class="roadmap-year">Summer 2025 &bull; Embedded Control &amp; Microcontrollers</div>
                             <div class="roadmap-cards-group">
                                 <div class="roadmap-card">
                                     <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -304,7 +313,7 @@
                                         STM32 Autonomous Line Follower Robot
                                     </h3>
                                     <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.8rem;">
-                                        write something here
+                                        Interrupt-driven STM32F4 line follower using 5-channel GPIOA EXTI sensing, weighted spatial error [-4, -2, 0, 2, 4], PD steering (Kp = 10, Kd = 5) over TIM1 PWM to an L298N H-Bridge, and derivative-based spin recovery.
                                     </p>
                                     <a href="projects/stm32-line-follower.html" class="project-link">Read Case Study &rarr;</a>
                                 </div>
@@ -344,13 +353,14 @@
                 <div class="footer-links">
                     <a href="index.html#home" class="footer-link">Home</a>
                     <a href="about.html" class="footer-link">About</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
                     <a href="experience.html" class="footer-link">Experience</a>
                     <a href="education.html" class="footer-link">Education</a>
-                    <a href="music.html" class="footer-link">Music</a>
                     <a href="contact.html" class="footer-link">Contact</a>
                     <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                    <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
                 </div>
-                <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering</p>
+                <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
             </footer>
         </div>
 

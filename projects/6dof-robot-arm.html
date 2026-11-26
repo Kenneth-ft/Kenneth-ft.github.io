@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../css/style.css">
-        <title>6DOF Articulated Robot Arm | Kenneth Tubungbanua</title>
+        <title>6DOF Articulated Robot Arm | Kenneth Tubungbanua, EIT</title>
     </head>
     <body>
         <!-- Persistent Sticky Header Navigation -->
         <header class="site-header">
             <div class="nav-container">
                 <a href="../index.html#home" class="nav-brand">
-                    <span>Kenneth Tubungbanua</span>
+                    <span>Kenneth Tubungbanua, EIT</span>
                     <span class="nav-badge">BASc Mechatronics @ SFU</span>
                 </a>
                 <nav>
@@ -21,7 +21,6 @@
                         <li><a href="../projects.html" class="nav-link active">Projects</a></li>
                         <li><a href="../experience.html" class="nav-link">Experience</a></li>
                         <li><a href="../education.html" class="nav-link">Education</a></li>
-                        <li><a href="../music.html" class="nav-link">Music</a></li>
                         <li><a href="../contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </nav>
@@ -41,7 +40,7 @@
                 </div>
                 <h1 class="page-title">6DOF Articulated Robot Arm</h1>
                 <p class="page-subtitle">
-                    write something here
+                    Scratch-built 6-DOF articulated manipulator integrating Fusion 360 structural hardware, belt-driven NEMA stepper transmission, DH kinematics, and AS5604A closed-loop PID control in C++.
                 </p>
 
                 <div class="project-meta-bar">
@@ -59,11 +58,11 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Disciplines</span>
-                        <span class="meta-value">Kinematics, CAD / SolidWorks, Closed-Loop Control</span>
+                        <span class="meta-value">Kinematics, Fusion 360 CAD, Closed-Loop Control</span>
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Tools</span>
-                        <span class="meta-value">SolidWorks, C++, MATLAB, Stepper Drivers, Hall Encoders</span>
+                        <span class="meta-value">Fusion 360, C++, NEMA Steppers, Belt-Drive Transmission, Hall-Effect Encoders</span>
                     </div>
                 </div>
             </header>
@@ -72,27 +71,27 @@
                 <article class="prose">
                     <h2>Project Overview</h2>
                     <p>
-                        write something here
+                        Scratch-built 6-degree-of-freedom articulated manipulator constructed to integrate kinematic modeling, mechanical power transmission, and closed-loop motion control. Structural links, motor mounts, and belt-driven actuator stages pair with axis-mounted magnetic encoders to track joint position under load.
                     </p>
 
                     <h2>Kinematic Modeling &amp; Mathematical Analysis</h2>
                     <p>
-                        write something here
+                        Joint geometry and end-effector motion are formulated in joint space and bridged directly into low-level C++ motion execution.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Denavit-Hartenberg (DH) Formulation:</strong> Derived DH parameter tables for forward and inverse kinematics across all 6 rotary joints.</li>
+                        <li><strong>Trajectory Planning Bridge:</strong> Bridged low-level C++ joint controllers for multi-axis trajectory planning.</li>
+                        <li><strong>Closed-Loop PID Feedback:</strong> Paired joint position targets with closed-loop PID control to hold trajectory under load.</li>
                     </ul>
 
                     <h2>Mechanical Design &amp; Bearing Integration</h2>
                     <p>
-                        write something here
+                        Mechanical packaging focuses on reducing distal arm inertia while preserving rigid mounting across 3D-printed and aluminum extrusion interfaces.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Fusion 360 Structural Hardware:</strong> Designed structural links and motor mounts in Fusion 360 for FDM 3D printing and aluminum extrusion integration.</li>
+                        <li><strong>Belt-Driven Mass Centralization:</strong> Implemented belt-driven transmission stages to mount heavy NEMA stepper motors closer to the base and reduce distal moment-arm inertia.</li>
+                        <li><strong>AS5604A Joint Encoders:</strong> Integrated AS5604A encoders on each joint axis for closed-loop PID position control and step-loss detection under load.</li>
                     </ul>
 
                     <h2>Project Gallery</h2>
@@ -100,8 +99,8 @@
 
                 <div class="project-gallery-grid">
                     <div class="gallery-placeholder">
-                        <span>&#x1F527; SolidWorks 3D Assembly</span>
-                        <span style="font-size: 0.75rem;">Full 6DOF linkage, gearbox &amp; motor integration</span>
+                        <span>&#x1F527; Fusion 360 3D Assembly</span>
+                        <span style="font-size: 0.75rem;">Full 6DOF linkage, belt-drive transmission &amp; NEMA stepper integration</span>
                     </div>
                     <div class="gallery-placeholder">
                         <span>&#x1F4D0; DH Coordinate Frames</span>
@@ -124,12 +123,14 @@
                 <div class="footer-links">
                     <a href="../index.html#home" class="footer-link">Home</a>
                     <a href="../about.html" class="footer-link">About</a>
-                    <a href="../index.html#projects" class="footer-link">Projects</a>
+                    <a href="../projects.html" class="footer-link">Projects</a>
+                    <a href="../experience.html" class="footer-link">Experience</a>
                     <a href="../education.html" class="footer-link">Education</a>
                     <a href="../contact.html" class="footer-link">Contact</a>
                     <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                    <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
                 </div>
-                <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering</p>
+                <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
             </footer>
         </div>
 

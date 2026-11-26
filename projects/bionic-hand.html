@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../css/style.css">
-        <title>EWB Bionic Hand | Kenneth Tubungbanua</title>
+        <title>EWB Bionic Hand | Kenneth Tubungbanua, EIT</title>
     </head>
     <body>
         <!-- Persistent Sticky Header Navigation -->
         <header class="site-header">
             <div class="nav-container">
                 <a href="../index.html#home" class="nav-brand">
-                    <span>Kenneth Tubungbanua</span>
+                    <span>Kenneth Tubungbanua, EIT</span>
                     <span class="nav-badge">BASc Mechatronics @ SFU</span>
                 </a>
                 <nav>
@@ -21,7 +21,6 @@
                         <li><a href="../projects.html" class="nav-link active">Projects</a></li>
                         <li><a href="../experience.html" class="nav-link">Experience</a></li>
                         <li><a href="../education.html" class="nav-link">Education</a></li>
-                        <li><a href="../music.html" class="nav-link">Music</a></li>
                         <li><a href="../contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </nav>
@@ -39,9 +38,9 @@
                     <span class="category-badge badge-software">Software / Firmware</span>
                     <span class="badge-featured">&#x2605; Featured Project</span>
                 </div>
-                <h1 class="page-title">7DOF Tendon-Driven Bionic Hand</h1>
+                <h1 class="page-title">14-DOF, 6-DOA Tendon-Driven Bionic Hand</h1>
                 <p class="page-subtitle">
-                    write something here
+                    Low-cost, field-repairable 14-DOF, 6-DOA underactuated prosthetic hand integrating custom phalanx encoder and power PCBs, dual-mux I2C telemetry, and a modular C/C++ HAL toward a Fall 2026 prototype.
                 </p>
 
                 <!-- Project Metadata Bar -->
@@ -64,69 +63,91 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Tools</span>
-                        <span class="meta-value">KiCAD, STM32 / ARM, SolidWorks, SMD Soldering</span>
+                        <span class="meta-value">Altium Designer, Arduino Nano ESP32, Simulink/Simscape, SMD Soldering</span>
                     </div>
                 </div>
             </header>
 
             <main class="page-body">
                 <article class="prose">
+                    <!-- Photo Showcase -->
+                    <figure class="case-study-figure">
+                        <img src="../images/bionic-hand/bionichandthumbsup.png" alt="14-DOF, 6-DOA Bionic Hand CAD Thumbs-Up Assembly" class="case-study-img" style="background: linear-gradient(180deg, #fefefe 0%, #eaecef 50%, #fbfbfc 100%);">
+                        <figcaption class="case-study-caption">Mechanical CAD assembly: 14-DOF, 6-DOA underactuated prosthetic hand (12.4 mm MCP width, 5.85 mm inter-finger gap)</figcaption>
+                    </figure>
+
                     <h2>Project Overview &amp; Systems Architecture</h2>
                     <p>
-                        write something here
+                        Designed as a low-cost, field-repairable 14-DOF, 6-DOA underactuated prosthetic hand for EWB SFU Bionics, the system drives finger flexion from remote forearm MG995/MG996R servos over a Bowden-cable Dyneema tendon transmission with passive dorsal return elastics. As Lead Systems Integrator and Electrical/Firmware Lead coordinating Mechanical, Electrical, Biomedical EMG, and Software subteams toward the Fall 2026 prototype, I architected the joint-angle sensing and actuation buses around 14 AS5600 12-bit magnetic rotary encoders (3 per finger, 2 on the thumb) paired with 4 mm diametric magnets, two TCA9548A 8-channel I2C multiplexers (0x70, 0x71) to isolate identical 0x36 encoder addresses, and a PCA9685 16-channel PWM servo driver.
                     </p>
 
                     <h2>Electrical Engineering: Custom PCBs</h2>
                     <p>
-                        write something here
+                        Custom hardware spans phalanx encoder PCBs, an I2C multiplexer board with low-capacitance TVS diode arrays at the JST connectors for ESD protection, and a Star-Grounded Power Distribution Board (XT60PW-M input, 15 A motor blade fuse, 500 mA PTC logic fuse). Sensor harnesses route 30 AWG flexible silicone wire with epoxy and zip-tie strain relief alongside Dyneema tendons to survive repetitive joint flexion.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Unified 3.3 V Logic &amp; Sensor Rail:</strong> Replaced a discrete LM2596 buck converter with an Arduino Nano ESP32 using its onboard MP2322 regulator on VIN, unifying the logic, encoder, and EMG domain at 3.3 V.</li>
+                        <li><strong>High-Current Motor Power Stage:</strong> Throttled a TDK-Lambda i6A buck converter to 6.0 V via a 5.90 k&Omega; trim resistor, switched its active-low Enable pin with an SI2302 N-channel MOSFET, and capped bulk decoupling at 1000&ndash;1200 &micro;F to stay below the i6A's 1500 &micro;F startup limit.</li>
+                        <li><strong>Hand-Solderable Encoder PCB Rework:</strong> Bypassed the AS5600 3.3 V LDO (tying VDD5V to VDD3V3), removed the unused 10 &micro;F OTP burn capacitor, and upsized passives from 0402 to 0805 footprints so student teammates can hand-solder and rework boards without a microscope.</li>
                     </ul>
 
                     <h2>Firmware Architecture: Modular Hardware Abstraction Layer (HAL)</h2>
                     <p>
-                        write something here
+                        The firmware is structured as a modular C/C++ Hardware Abstraction Layer (HAL) built on structs and a <code>#define SIMULATION_MODE</code> compile flag, allowing control logic and state machines to be tested before physical PCBs arrived. Joint velocity smoothing and motion profiles use an Exponential Moving Average (EMA) filter on noisy derivatives paired with AccelStepper and custom acceleration profiles to eliminate mechanical chatter.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Zero-Crossing &amp; Calibration Fixes:</strong> Implemented 4096-tick modular wraparound arithmetic in <code>getJointAngles()</code> so encoder zero-crossing underflow cannot command violent reverse motion, and resolved a calibration recursion bug by reading the absolute <code>0x0C</code> AS5600 angle register directly inside <code>calibrate()</code>.</li>
+                        <li><strong>Exclusive I2C Mux Locking:</strong> Firmware writes <code>0x00</code> to the inactive TCA9548A before opening a channel on the active multiplexer, preventing I2C bus collisions across the 14 shared <code>0x36</code> encoders.</li>
+                        <li><strong>Deterministic PCA9685 Output &amp; Stall Mute:</strong> Hardened PCA9685 initialization by explicitly writing <code>0x04</code> to <code>MODE2</code> (forcing Totem-Pole outputs) and wired <code>/OE</code> to a GPIO pin for instant hardware PWM mute on stall detection.</li>
                     </ul>
 
                     <h2>Engineering Challenges &amp; Diagnostics</h2>
                     <p>
-                        write something here
+                        Mechanical clearances, magnetic air-gap tolerances, and rev-1 PCB assembly faults were isolated through kinematic simulation, custom calibration fixtures, and bench instrumentation before closed-loop integration.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>Kinematic &amp; Clearance Verification:</strong> Built a parameterized Universal Finger model in Simulink/Simscape Multibody to verify kinematics and enforce anti-jam clearances (12.4 mm MCP width, 5.85 mm inter-finger gap).</li>
+                        <li><strong>Magnetic Air-Gap Calibration:</strong> Built a 3D-printed shim calibration jig and polled AS5600 <code>STATUS</code> and <code>AGC</code> registers to verify and lock a 1.0&ndash;1.5 mm magnet air gap for Mechanical CAD.</li>
+                        <li><strong>Rev-1 Bench Bring-Up:</strong> Debugged rev-1 hardware using static DC test firmware, multimeters, oscilloscopes, and logic analyzers&mdash;resolving Nano ESP32 I2C pin-mapping discrepancies (<code>A4</code>/<code>A5</code> vs <code>GPIO 21</code>/<code>22</code>), header pitch mismatches, lifted pads, and a 6 k&Omega; parasitic I2C short caused by flux residue.</li>
                     </ul>
 
                     <h2>Project Gallery &amp; Schematics</h2>
                 </article>
 
-                <div class="project-gallery-grid">
-                    <div class="gallery-placeholder">
-                        <span>&#x1F4F7; KiCAD 3D PCB Layout</span>
-                        <span style="font-size: 0.75rem;">Power distribution &amp; sensor multiplexing daughterboard</span>
-                    </div>
-                    <div class="gallery-placeholder">
-                        <span>&#x2699; SolidWorks Assembly</span>
-                        <span style="font-size: 0.75rem;">7DOF tendon routing &amp; palm chassis design</span>
-                    </div>
-                    <div class="gallery-placeholder">
-                        <span>&#x1F4C8; Oscilloscope Telemetry</span>
-                        <span style="font-size: 0.75rem;">EMG signal acquisition &amp; motor PWM response</span>
-                    </div>
+                <div class="project-gallery-grid gallery-2col">
+                    <figure class="gallery-card">
+                        <img src="../images/bionic-hand/PXL_20261114_010709693.jpg" alt="14-DOF, 6-DOA Bionic Hand and Forearm Servo Bench Prototype" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Forearm Servo &amp; Bench Bring-Up</strong>
+                            Remote forearm MG995/MG996R servos, tendon pulleys, rev-1 PDB powered at 12.00 V, and Arduino Nano ESP32 test harness.
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="../images/bionic-hand/Screenshot 2026-11-26 013607.jpg" alt="3D PCB Render of Star-Grounded Power Distribution and Control Board" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Star-Grounded PDB &amp; Control Board</strong>
+                            XT60PW-M input, blade fuse, TDK-Lambda i6A 6.0 V buck stage, Nano ESP32 socket, and servo/sensor headers.
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="../images/bionic-hand/PXL_20261113_231740430.jpg" alt="Open Palm Chassis with I2C Multiplexer PCB and Sensor Wiring" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Open Palm &amp; I2C Mux Integration</strong>
+                            TCA9548A multiplexer PCB mounted in the palm chassis with 30 AWG silicone sensor leads and Dyneema tendon routing.
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="../images/bionic-hand/PXL_20261114_004605486.jpg" alt="Dorsal View of Assembled Hand with Return Elastics and Rev-1 PDB" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Dorsal Elastics &amp; Rev-1 Bench Rig</strong>
+                            Passive dorsal return elastics paired with rev-1 PDB, Nano ESP32 breadboard, and calipers for clearance verification.
+                        </figcaption>
+                    </figure>
                 </div>
 
                 <!-- Project Navigation Footer -->
                 <div class="project-nav-footer">
-                    <a href="../index.html#projects" class="btn btn-secondary">&larr; All Projects</a>
+                    <a href="../projects.html" class="btn btn-secondary">&larr; All Projects</a>
                     <a href="6dof-robot-arm.html" class="btn btn-primary">Next Project: 6DOF Robot Arm &rarr;</a>
                 </div>
             </main>
@@ -139,11 +160,11 @@
                     <a href="../projects.html" class="footer-link">Projects</a>
                     <a href="../experience.html" class="footer-link">Experience</a>
                     <a href="../education.html" class="footer-link">Education</a>
-                    <a href="../music.html" class="footer-link">Music</a>
                     <a href="../contact.html" class="footer-link">Contact</a>
                     <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                    <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
                 </div>
-                <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering</p>
+                <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
             </footer>
         </div>
 

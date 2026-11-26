@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../css/style.css">
-        <title>STM32 Line Follower Robot | Kenneth Tubungbanua</title>
+        <title>STM32 Line Follower Robot | Kenneth Tubungbanua, EIT</title>
     </head>
     <body>
         <!-- Persistent Sticky Header Navigation -->
         <header class="site-header">
             <div class="nav-container">
                 <a href="../index.html#home" class="nav-brand">
-                    <span>Kenneth Tubungbanua</span>
+                    <span>Kenneth Tubungbanua, EIT</span>
                     <span class="nav-badge">BASc Mechatronics @ SFU</span>
                 </a>
                 <nav>
@@ -21,7 +21,6 @@
                         <li><a href="../projects.html" class="nav-link active">Projects</a></li>
                         <li><a href="../experience.html" class="nav-link">Experience</a></li>
                         <li><a href="../education.html" class="nav-link">Education</a></li>
-                        <li><a href="../music.html" class="nav-link">Music</a></li>
                         <li><a href="../contact.html" class="nav-link">Contact</a></li>
                     </ul>
                 </nav>
@@ -41,7 +40,7 @@
                 </div>
                 <h1 class="page-title">STM32 Real-Time Line Follower Robot</h1>
                 <p class="page-subtitle">
-                    write something here
+                    Interrupt-driven autonomous line follower on STM32F4 using 5-channel GPIOA EXTI sensing, a custom PD control loop (Kp = 10, Kd = 5), TIM1 hardware PWM into an L298N H-Bridge, and derivative-based spin recovery.
                 </p>
 
                 <div class="project-meta-bar">
@@ -50,65 +49,80 @@
                         <span class="meta-value">Embedded Systems &amp; Controls Developer</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">Coursework</span>
-                        <span class="meta-value">RT/ET Control Systems &bull; SFU</span>
+                        <span class="meta-label">Timeline</span>
+                        <span class="meta-value">Completed Summer 2025</span>
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Microcontroller</span>
-                        <span class="meta-value">STM32 (ARM Cortex-M)</span>
+                        <span class="meta-value">STM32F4 (ARM Cortex-M)</span>
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Key Techniques</span>
-                        <span class="meta-value">Register-Level C, DMA, PID, PWM Motor Drives</span>
+                        <span class="meta-value">STM32 HAL, EXTI Interrupts, PD Control, TIM1 PWM</span>
                     </div>
                 </div>
             </header>
 
             <main class="page-body">
                 <article class="prose">
+                    <!-- Photo Showcase -->
+                    <figure class="case-study-figure">
+                        <img src="../images/line-follower/robot.png" alt="STM32F4 Line Follower Robot Tracking Black Tape Path" class="case-study-img">
+                        <figcaption class="case-study-caption">Closed-loop floor run: STM32F4 Discovery controller, front-mounted 5-channel IR array, and differential drive chassis</figcaption>
+                    </figure>
+
                     <h2>Project Overview</h2>
                     <p>
-                        write something here
+                        Built around an STM32F4 microcontroller and generated via STM32CubeMX with STM32 HAL drivers, the robot tracks high-contrast tape paths without blocking main-loop sensor polling. Five discrete digital IR sensors trigger hardware external interrupts (EXTI) for immediate state updates, feeding a Proportional-Derivative (PD) steering loop and dual-channel TIM1 PWM motor drive, with custom control logic isolated inside <code>/* USER CODE BEGIN */</code> blocks in <code>main.c</code> and flashed via onboard ST-LINK. <a href="https://photos.app.goo.gl/9tPWRtBNupr3vd5LA" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Watch track run demo video &rarr;</a>
                     </p>
 
-                    <h2>Bare-Metal Firmware Architecture</h2>
+                    <h2>Interrupt-Driven Firmware Architecture</h2>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>EXTI Sensor Acquisition:</strong> Five discrete digital IR inputs on <code>GPIOA</code> map directly to hardware EXTI lines <code>1, 2, 3, 4, and 9_5</code>, eliminating polling latency on line transitions.</li>
+                        <li><strong>Weighted Spatial Error:</strong> Sensor states map to signed weights <code>[-4, -2, 0, 2, 4]</code> to compute instantaneous lateral offset from the centerline.</li>
+                        <li><strong>Onboard Diagnostic LEDs:</strong> Four STM32F4 LEDs report live firmware state without a debugger attached&mdash;<code>PD15</code> (Blue) for active tracking, <code>PD12</code> (Green) for near-zero centered error, <code>PD13</code> (Orange) for right-spin recovery, and <code>PD14</code> (Red) for left-spin recovery.</li>
                     </ul>
 
                     <h2>Digital PID Feedback Control Tuning</h2>
                     <p>
-                        write something here
+                        Steering and speed correction run on a custom PID controller tuned as a pure PD loop (<code>Kp = 10</code>, <code>Ki = 0</code>, <code>Kd = 5</code>) around a <code>60%</code> baseline PWM duty cycle.
                     </p>
                     <ul>
-                        <li>write something here</li>
-                        <li>write something here</li>
-                        <li>write something here</li>
+                        <li><strong>PD Gains Without Integral Windup:</strong> Setting <code>Ki = 0</code> avoids accumulated steady-state overshoot on tight bends while <code>Kp = 10</code> and <code>Kd = 5</code> damp oscillation on straightaways.</li>
+                        <li><strong>Differential Track Modulation:</strong> The signed PD output shifts left and right motor duty cycles asymmetrically around the <code>60%</code> baseline to steer through curves without stalling the inner wheel.</li>
+                        <li><strong>Failsafe Line-Loss Recovery:</strong> When all five IR sensors lose the line, the state machine reads the last known error derivative to spin in place (<code>PD13</code> right or <code>PD14</code> left) until the track re-enters the sensor array.</li>
                     </ul>
 
                     <h2>Hardware &amp; Power Electronics</h2>
                     <p>
-                        write something here
+                        A 2-wheel differential acrylic chassis (<code>#100259</code>) carries the battery pack, STM32F4 Discovery board, front-mounted 5-channel IR sensor bar, and an L298N H-Bridge dual DC motor driver. Hardware PWM from <code>TIM1</code> (<code>CH1</code> &amp; <code>CH2</code>) drives the L298N enable pins, with motor direction hardcoded to <code>PD8</code>/<code>PD9</code> (Left: <code>IN1</code>/<code>IN2</code>, <code>TIM1_CH1</code>) and <code>PD10</code>/<code>PD11</code> (Right: <code>IN3</code>/<code>IN4</code>, <code>TIM1_CH2</code>).
                     </p>
 
                     <h2>Project Gallery</h2>
                 </article>
 
                 <div class="project-gallery-grid">
-                    <div class="gallery-placeholder">
-                        <span>&#x1F697; Physical Robot Chassis</span>
-                        <span style="font-size: 0.75rem;">Differential drive chassis, sensor array &amp; STM32 board</span>
-                    </div>
-                    <div class="gallery-placeholder">
-                        <span>&#x1F4BB; Register-Level C Code</span>
-                        <span style="font-size: 0.75rem;">Timer PWM generation &amp; DMA circular buffer ISR</span>
-                    </div>
-                    <div class="gallery-placeholder">
-                        <span>&#x1F4CA; PID Telemetry Plot</span>
-                        <span style="font-size: 0.75rem;">Error response curve &amp; settling time analysis</span>
-                    </div>
+                    <figure class="gallery-card">
+                        <img src="../images/line-follower/robot.png" alt="STM32F4 Line Follower Active Track Run" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Closed-Loop Track Run</strong>
+                            STM32F4 Discovery board, front 5-channel IR array, and differential drive chassis tracking curved tape.
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="../images/line-follower/layout.png" alt="Line Follower Component Layout on Bench" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Hardware Subsystem Layout</strong>
+                            #100259 2-wheel acrylic chassis with battery holder, L298N H-Bridge module, and STM32F4 Discovery board.
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery-card">
+                        <img src="../images/line-follower/Screenshot 2026-11-26 020722.jpg" alt="Acute Corner and Line Recovery Test" class="gallery-img">
+                        <figcaption class="gallery-caption">
+                            <strong>Acute-Angle &amp; Recovery Test</strong>
+                            Sharp vertex turn test verifying derivative-based spin recovery when sensors clear the tape edge.
+                        </figcaption>
+                    </figure>
                 </div>
 
                 <div class="project-nav-footer">
@@ -122,12 +136,14 @@
                 <div class="footer-links">
                     <a href="../index.html#home" class="footer-link">Home</a>
                     <a href="../about.html" class="footer-link">About</a>
-                    <a href="../index.html#projects" class="footer-link">Projects</a>
+                    <a href="../projects.html" class="footer-link">Projects</a>
+                    <a href="../experience.html" class="footer-link">Experience</a>
                     <a href="../education.html" class="footer-link">Education</a>
                     <a href="../contact.html" class="footer-link">Contact</a>
                     <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                    <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
                 </div>
-                <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering</p>
+                <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
             </footer>
         </div>
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
-    <title>Kenneth Tubungbanua | Mechatronics &amp; Embedded Systems</title>
+    <title>Kenneth Tubungbanua, EIT | Mechatronics &amp; Embedded Systems</title>
 </head>
 
 <body>
@@ -15,7 +15,7 @@
     <header class="site-header">
         <div class="nav-container">
             <a href="#home" class="nav-brand">
-                <span>Kenneth Tubungbanua</span>
+                <span>Kenneth Tubungbanua, EIT</span>
                 <span class="nav-badge">BASc Mechatronics @ SFU</span>
             </a>
             <nav>
@@ -25,7 +25,6 @@
                     <li><a href="projects.html" class="nav-link">Projects</a></li>
                     <li><a href="experience.html" class="nav-link">Experience</a></li>
                     <li><a href="education.html" class="nav-link">Education</a></li>
-                    <li><a href="music.html" class="nav-link">Music</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
@@ -45,11 +44,11 @@
 
                 <!-- Hero Content / Blurb (Right of Profile Pic) -->
                 <div class="hero-content">
-                    <p class="hero-subtitle">Mechatronic Systems Engineering &bull; Simon Fraser University</p>
-                    <h1 class="hero-title">Kenneth Tubungbanua</h1>
+                    <p class="hero-subtitle">Engineer-in-Training (EGBC) &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
+                    <h1 class="hero-title">Kenneth Tubungbanua, EIT</h1>
                     <p class="hero-bio">
                         Graduated from Simon Fraser University with a BASc in Mechatronic Systems Engineering, 
-                        former 5-year bicycle mechanic. I operate at the intersection of bare-metal C/C++ firmware, 
+                        former 5-year bicycle mechanic (2016&ndash;2021). I operate at the intersection of bare-metal C/C++ firmware, 
                         custom PCBA design, and field-serviceable mechanical fabrication.
                     </p>
                     <div class="hero-tags">
@@ -92,10 +91,13 @@
             <!-- Featured Project Gallery Grid -->
             <div class="project-grid">
 
-                <!-- Project 1: EWB SFU 7DOF Bionic Hand (PCBs + HAL Consolidated) -->
+                <!-- Project 1: EWB SFU 14-DOF, 6-DOA Bionic Hand (PCBs + HAL Consolidated) -->
                 <article class="project-card" data-featured="true" data-category="electrical software mechanical"
-                    data-tags="kicad pcb hal emg cpp bionics embedded">
+                    data-tags="altium pcb hal emg cpp bionics embedded esp32">
                     <div>
+                        <div class="card-image-wrap">
+                            <img src="images/bionic-hand/PXL_20261114_010709693.jpg" alt="14-DOF Bionic Hand and Forearm Servo Bench Prototype" class="card-image">
+                        </div>
                         <div class="card-header">
                             <div class="card-badges">
                                 <span class="category-badge badge-mechanical">Mechanical</span>
@@ -104,12 +106,13 @@
                             </div>
                             <span class="badge-featured">&#x2605; Flagship Pseudo-Capstone</span>
                         </div>
-                        <h3 class="card-title">7DOF Bionic Hand: Custom PCBs &amp; Embedded HAL</h3>
+                        <h3 class="card-title">14-DOF, 6-DOA Bionic Hand: Custom PCBs &amp; Embedded HAL</h3>
                         <p class="card-description">
-                            write something here
+                            Low-cost, field-repairable 14-DOF, 6-DOA underactuated prosthetic hand driven by remote forearm MG995/MG996R servos over a Bowden-cable tendon transmission. Built custom phalanx encoder PCBs (14x AS5600 over dual TCA9548A I2C multiplexers), an ESD-protected mux board, a star-grounded 6.0 V / 3.3 V power distribution board, and a modular C/C++ HAL with simulation mode, 4096-tick wraparound handling, and hardware PWM stall mute.
                         </p>
                         <div class="card-tech">
                             <span class="tag">Altium Multi-Board</span>
+                            <span class="tag">Arduino Nano ESP32</span>
                             <span class="tag">C/C++ HAL</span>
                             <span class="tag">EMG Sensors</span>
                             <span class="tag">SMD Soldering</span>
@@ -161,8 +164,11 @@
 
                 <!-- Project 3: STM32 Line Follower -->
                 <article class="project-card" data-featured="true" data-category="software"
-                    data-tags="bare-metal stm32 pid adc dma timers">
+                    data-tags="stm32 pid exti pwm timers l298n">
                     <div>
+                        <div class="card-image-wrap">
+                            <img src="images/line-follower/robot.png" alt="STM32F4 Line Follower Robot Tracking Black Tape" class="card-image">
+                        </div>
                         <div class="card-header">
                             <div class="card-badges">
                                 <span class="category-badge badge-software">Firmware</span>
@@ -170,14 +176,14 @@
                         </div>
                         <h3 class="card-title">STM32 Autonomous Line Follower Robot</h3>
                         <p class="card-description">
-                            write something here
+                            Interrupt-driven autonomous line follower built on an STM32F4 microcontroller using STM32CubeMX/HAL. Five GPIOA IR sensors trigger EXTI lines (1, 2, 3, 4, 9_5) to compute weighted spatial error [-4, -2, 0, 2, 4] into a PD loop (Kp = 10, Kd = 5) modulating TIM1 PWM (60% baseline) across an L298N H-Bridge, with derivative-based spin recovery and onboard LED state telemetry.
                         </p>
                         <div class="card-tech">
-                            <span class="tag">Bare-Metal C</span>
-                            <span class="tag">STM32 ARM Cortex</span>
-                            <span class="tag">Real-Time PID</span>
-                            <span class="tag">DMA &amp; Multi-ADC</span>
-                            <span class="tag">PWM Timers</span>
+                            <span class="tag">STM32F4 HAL</span>
+                            <span class="tag">EXTI Interrupts</span>
+                            <span class="tag">PD Control</span>
+                            <span class="tag">TIM1 PWM</span>
+                            <span class="tag">L298N H-Bridge</span>
                         </div>
                     </div>
                     <div class="card-footer">
@@ -189,7 +195,7 @@
 
                 <!-- Project 4: 6DOF Robot Arm -->
                 <article class="project-card" data-featured="true" data-category="mechanical"
-                    data-tags="robotics kinematics stepper solidworks encoders">
+                    data-tags="robotics kinematics stepper fusion360 belt-drive cpp encoders">
                     <div>
                         <div class="card-header">
                             <div class="card-badges">
@@ -203,9 +209,11 @@
                         <div class="card-tech">
                             <span class="tag">Fusion 360 CAD</span>
                             <span class="tag">Inverse Kinematics (DH)</span>
-                            <span class="tag">Stepper Actuation</span>
+                            <span class="tag">NEMA Steppers</span>
+                            <span class="tag">Belt-Drive Transmission</span>
                             <span class="tag">Hall-Effect Encoders</span>
                             <span class="tag">Closed-Loop Control</span>
+                            <span class="tag">C++</span>
                         </div>
                     </div>
                     <div class="card-footer">
@@ -421,7 +429,7 @@
                                 </div>
                             </td>
                             <td class="skills-table-context">
-                                7DOF prosthetic hand chassis, waterproof IP telemetry controller enclosures, custom MCU
+                                14-DOF, 6-DOA prosthetic hand chassis, waterproof IP telemetry controller enclosures, custom MCU
                                 breakout PCBs
                             </td>
                         </tr>
@@ -594,7 +602,7 @@
                                 </div>
                             </td>
                             <td class="skills-table-context">
-                                4 years MEC bicycle shop diagnostics, cartridge bearing preload, hydraulic brake
+                                5 years (2016&ndash;2021) MEC bicycle shop diagnostics, cartridge bearing preload, hydraulic brake
                                 overhauls, wheel lace/truing
                             </td>
                         </tr>
@@ -611,14 +619,13 @@
                 <a href="projects.html" class="footer-link">Projects</a>
                 <a href="experience.html" class="footer-link">Experience</a>
                 <a href="education.html" class="footer-link">Education</a>
-                <a href="music.html" class="footer-link">Music</a>
                 <a href="contact.html" class="footer-link">Contact</a>
                 <a href="https://www.linkedin.com/in/kenneth-tubungbanua-72151022a/" target="_blank"
                     rel="noopener noreferrer" class="footer-link">LinkedIn</a>
                 <a href="https://github.com/Kenneth-ft" target="_blank" rel="noopener noreferrer"
                     class="footer-link">GitHub</a>
             </div>
-            <p>&copy; 2026 Kenneth Tubungbanua &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
+            <p>&copy; 2026 Kenneth Tubungbanua, EIT &bull; Mechatronic Systems Engineering &bull; Simon Fraser University</p>
         </footer>
     </div>
 
